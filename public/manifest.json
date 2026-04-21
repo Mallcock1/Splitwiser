@@ -1,0 +1,11 @@
+{
+  "name": "Splitwiser",
+  "short_name": "Splitwiser",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fa",
+  "theme_color": "#1cc29f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

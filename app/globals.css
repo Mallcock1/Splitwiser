@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #f7f9fa; color: #1f2a30; }
+body { font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+input, select, button, textarea { font: inherit; }
+
+@layer components {
+  .card { @apply bg-white rounded-md shadow-card border border-line; }
+  .btn { @apply inline-flex items-center justify-center rounded px-4 py-2 font-semibold transition-colors text-sm; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-cta { @apply btn bg-owe text-white hover:brightness-95; }
+  .btn-outline { @apply btn border border-line bg-white text-ink hover:bg-gray-50; }
+  .btn-ghost-brand { @apply btn border border-brand text-brand bg-white hover:bg-brand-light; }
+  .btn-danger { @apply btn bg-red-500 text-white hover:bg-red-600; }
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .label { @apply text-xs font-semibold tracking-wide text-muted uppercase; }
+  .month-divider { @apply px-4 py-2 bg-gray-50 border-y border-line text-xs font-semibold tracking-wider text-muted uppercase; }
+  .topbar { @apply bg-brand text-white; }
+  .amount-col { @apply text-right shrink-0; }
+}

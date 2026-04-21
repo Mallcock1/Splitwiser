@@ -1,0 +1,1 @@
+-- Moved. See db/schema.sql (we switched to Vercel Postgres).
