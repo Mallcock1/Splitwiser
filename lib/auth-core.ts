@@ -9,7 +9,7 @@ const secret = () => process.env.AUTH_COOKIE_SECRET || "dev-secret-change-me";
 async function hmacKey(): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(secret()),
+    new TextEncoder().encode(secret()) as unknown as BufferSource,
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"],
@@ -29,7 +29,11 @@ function fromHex(hex: string): Uint8Array {
 export async function signToken(user: UserId): Promise<string> {
   const payload = `${user}.${Date.now()}`;
   const key = await hmacKey();
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
+  const sig = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(payload) as unknown as BufferSource,
+  );
   return `${payload}.${toHex(sig)}`;
 }
 
@@ -48,12 +52,12 @@ export async function verifyToken(token: string | undefined | null): Promise<Use
 
   try {
     const key = await hmacKey();
-    const ok = await crypto.subtle.verify(
-      "HMAC",
-      key,
-      fromHex(sigHex),
-      new TextEncoder().encode(`${user}.${ts}`),
-    );
+    // Cast required because TS 5.7+ types `new Uint8Array(n)` as `Uint8Array<ArrayBufferLike>`,
+    // but `crypto.subtle.verify` requires `BufferSource` (ArrayBuffer-backed). The runtime
+    // buffer is always a concrete ArrayBuffer; this is a type-only narrowing.
+    const sigBytes = fromHex(sigHex) as unknown as BufferSource;
+    const msgBytes = new TextEncoder().encode(`${user}.${ts}`) as unknown as BufferSource;
+    const ok = await crypto.subtle.verify("HMAC", key, sigBytes, msgBytes);
     return ok ? (user as UserId) : null;
   } catch {
     return null;
