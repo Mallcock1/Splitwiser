@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyToken } from "@/lib/auth-core";
 
-const PUBLIC = ["/login", "/api/login", "/manifest.json", "/icon.svg"];
+const PUBLIC = ["/login", "/api/login"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -24,5 +24,7 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|favicon.ico).*)"],
+  // Skip auth for Next internals, the manifest, and static image assets (icons/screenshots)
+  // so the browser can load PWA install resources without a session cookie.
+  matcher: ["/((?!_next/|favicon.ico|manifest.json|.*\\.(?:svg|png|ico|jpg|jpeg|webp|gif)$).*)"],
 };
